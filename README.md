@@ -13,9 +13,24 @@
 
 <br>
 
-<img src="docs/screenshot.jpg" alt="CubeLiteX timer screen" width="260" />
+**📱 This is the native Kotlin version (Jetpack Compose).**<br>
+The original WebView (HTML) version is here: **[codeberg.org/glmrk09/CubeLiteX](https://codeberg.org/glmrk09/CubeLiteX)**
 
 </div>
+
+---
+
+## Two versions of CubeLiteX
+
+| | **Kotlin (this repo)** | **WebView (HTML)** |
+|---|---|---|
+| Built with | Kotlin, Jetpack Compose, Material 3 | HTML app packaged as an APK in a native WebView |
+| Repo | [github.com/glmrkk09/CubeLiteX](https://github.com/glmrkk09/CubeLiteX) | [codeberg.org/glmrk09/CubeLiteX](https://codeberg.org/glmrk09/CubeLiteX) |
+| Scrambles | TNoodle (WCA-style): 3x3, 2x2, 4x4, Square-1, FTO | 3x3, 2x2, 4x4 |
+| Extras | Camera cube scan, CFOP / Roux / Beginner / FMC solver, signed share links with **Try in the app**, themes and fonts | Timer, stats, algorithm trainer, 3D viewer and solver |
+| License | MIT (see below) | Its own license, see its repo |
+
+Both are free, with no ads and no account, and keep your data on your phone.
 
 ---
 
@@ -72,6 +87,128 @@
 ## Architecture
 
 [![Architecture diagram of glmrkk09/cubelitex](https://gitdiagram.com/glmrkk09/cubelitex/diagram.png)](https://gitdiagram.com/glmrkk09/cubelitex?utm_source=readme&utm_medium=picture)
+
+<details>
+<summary>Same diagram as text (Mermaid)</summary>
+
+```mermaid
+flowchart TD
+
+subgraph group_app["App and timer"]
+  node_shell["App shell<br/>[MainActivity.kt]"]
+  node_timer["Timer<br/>[TimerScreen.kt]"]
+  node_appvm["App state<br/>[AppVM.kt]"]
+end
+
+subgraph group_solve["Solve and scan"]
+  node_solverui["Solver screen<br/>[SolveScreen.kt]"]
+  node_solvevm["Solve state<br/>[SolveVM.kt]"]
+  node_scan["Camera scan<br/>[ScanDialog.kt]"]
+  node_scanmath["Scan processing<br/>[ScanMath.kt]"]
+  node_viewer["3D viewer<br/>[ViewScreen.kt]"]
+  node_viewvm["Viewer state<br/>[ViewVM.kt]"]
+end
+
+subgraph group_practice["Practice and history"]
+  node_history["History and stats<br/>[HistoryScreen.kt]"]
+  node_chart["Progress chart<br/>[HistChart.kt]"]
+  node_trainer["Algorithm trainer<br/>[AlgsScreen.kt]"]
+  node_algdata["Algorithm cases<br/>[AlgData.kt]"]
+  node_algsets["Practice sets<br/>[AlgSets.kt]"]
+  node_diagram["Algorithm diagrams<br/>[AlgDiagram.kt]"]
+end
+
+subgraph group_core["Cube engines"]
+  node_scrambler["Scramble generator<br/>[Scrambler.kt]"]
+  node_solver["Two-phase solver<br/>[Solver.kt]"]
+  node_methods["Human methods<br/>[Methods.kt]"]
+  node_facelets["Facelet moves<br/>[Facelets.kt]"]
+  node_cubesim["Sticker simulator<br/>[CubeSim.kt]"]
+  node_cube3d["3D renderer<br/>[Cube3D.kt]"]
+  node_crosshint["Cross hints<br/>[CrossHint.kt]"]
+end
+
+subgraph group_data["Data and appearance"]
+  node_settings["Settings<br/>[SettingsScreen.kt]"]
+  node_store[("Local persistence<br/>[Store.kt]")]
+  node_assets["Fonts and backgrounds<br/>[Assets.kt]"]
+  node_themes["Themes<br/>[Themes.kt]"]
+  node_share["Signed share cards<br/>[ShareCard.kt]"]
+  node_signer["ECDSA signing<br/>[Signer.kt]"]
+end
+
+node_user(("Speedcuber"))
+
+node_user -->|"opens app"| node_shell
+node_shell -->|"routes to"| node_timer
+node_shell -->|"routes to"| node_history
+node_shell -->|"routes to"| node_solverui
+node_shell -->|"routes to"| node_viewer
+node_shell -->|"routes to"| node_trainer
+node_shell -->|"routes to"| node_settings
+node_timer -->|"uses state"| node_appvm
+node_history -->|"uses state"| node_appvm
+node_settings -->|"updates settings"| node_appvm
+node_appvm -->|"requests scramble"| node_scrambler
+node_appvm -->|"persists data"| node_store
+node_history -->|"renders"| node_chart
+node_solverui -->|"controls"| node_solvevm
+node_solvevm -->|"solves with"| node_solver
+node_solvevm -->|"selects method"| node_methods
+node_solvevm -->|"processes scan"| node_scanmath
+node_solverui -->|"opens scanner"| node_scan
+node_scan -->|"analyzes frames"| node_scanmath
+node_scanmath -->|"returns colors"| node_solvevm
+node_solverui -->|"renders playback"| node_cube3d
+node_shell -->|"creates state"| node_viewvm
+node_viewvm -->|"simulates moves"| node_cubesim
+node_viewer -->|"renders cube"| node_cube3d
+node_trainer -->|"loads cases"| node_algsets
+node_algsets -->|"uses algorithm data"| node_algdata
+node_trainer -->|"shows diagrams"| node_diagram
+node_algsets -->|"builds case state"| node_cubesim
+node_settings -->|"manages assets"| node_assets
+node_shell -->|"applies theme"| node_themes
+node_methods -->|"uses cube model"| node_solver
+node_facelets -->|"uses move tables"| node_solver
+node_solver -->|"uses simulation"| node_cubesim
+node_cube3d -->|"maps stickers"| node_facelets
+node_appvm -->|"provides hints"| node_crosshint
+node_appvm -->|"creates share cards"| node_share
+node_share -->|"signs links"| node_signer
+node_settings -->|"imports and exports"| node_store
+
+
+classDef toneNeutral fill:#f8fafc,stroke:#334155,stroke-width:1.5px,color:#0f172a
+classDef toneBlue fill:#dbeafe,stroke:#2563eb,stroke-width:1.5px,color:#172554
+classDef toneAmber fill:#fef3c7,stroke:#d97706,stroke-width:1.5px,color:#78350f
+classDef toneMint fill:#dcfce7,stroke:#16a34a,stroke-width:1.5px,color:#14532d
+classDef toneRose fill:#ffe4e6,stroke:#e11d48,stroke-width:1.5px,color:#881337
+classDef toneIndigo fill:#e0e7ff,stroke:#4f46e5,stroke-width:1.5px,color:#312e81
+classDef toneTeal fill:#ccfbf1,stroke:#0f766e,stroke-width:1.5px,color:#134e4a
+class node_shell,node_timer,node_appvm toneBlue
+class node_solverui,node_solvevm,node_scan,node_scanmath,node_viewer,node_viewvm toneAmber
+class node_history,node_chart,node_trainer,node_algdata,node_algsets,node_diagram toneMint
+class node_scrambler,node_solver,node_methods,node_facelets,node_cubesim,node_cube3d,node_crosshint toneRose
+class node_settings,node_store,node_assets,node_themes,node_share,node_signer,node_user toneIndigo
+```
+
+</details>
+
+### Timer click flow
+
+```mermaid
+sequenceDiagram
+    participant U as User
+    participant T as Thumbnail card
+    participant O as Overlay card
+    U->>T: tap
+    T-->>T: hidden (slot keeps its size)
+    O->>O: scale and move from thumbnail bounds to centre (380 ms)
+    U->>O: tap anywhere / Back
+    O->>O: scale and move back into the slot (280 ms)
+    O-->>T: thumbnail shown again
+```
 
 ---
 
