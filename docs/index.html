@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CubeLiteX · Speedcubing timer and solver for Android</title>
+<meta name="description" content="Free Android app: WCA scrambles, timer, 3D cube solver, camera scan and algorithm trainer. Download the APK.">
+<meta name="theme-color" content="#252934">
+<meta property="og:title" content="CubeLiteX">
+<meta property="og:description" content="Timer, 3D cube solver, camera scan and algorithm trainer for Android.">
+<meta property="og:image" content="icon.png">
+<link rel="icon" href="icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Patrick+Hand&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<div class="bar"><header class="top">
+  <img src="icon.png" alt=""><b>CubeLiteX</b>
+  <nav><a class="opt" href="#features">Features</a><a href="#install">Install</a><a class="opt" href="#how">How to use</a><a class="opt" href="#faq">FAQ</a><a href="https://github.com/glmrkk09/CubeLiteX">GitHub</a></nav>
+</header></div>
+
+<main class="wrap">
+  <section class="hero" style="margin-top:0">
+    <div>
+      <img class="logo" src="icon.png" alt="CubeLiteX icon">
+      <h1>CubeLiteX</h1>
+      <p class="lead">Timer, 3D cube solver, camera scan and algorithm trainer. Fast, free and made for speedcubers.</p>
+      <div class="chips" id="chips"></div>
+      <a id="dl" class="btn load" href="#" aria-live="polite">Download APK</a>
+      <div class="det" id="det" hidden></div>
+      <div class="meta" id="meta"></div>
+      <div class="sha" id="sha"></div>
+      <div class="vars" id="vars" hidden></div>
+      <div class="pcnote" id="pc" hidden>On a computer? CubeLiteX is for Android. Open this page on your phone, or <button id="copy" type="button">copy the link</button>.</div>
+    </div>
+    <div class="phone"><img class="shot" src="screenshot.jpg" width="540" height="1230" alt="CubeLiteX timer screen"></div>
+  </section>
+
+  <section id="features" class="rv">
+    <h2 class="h">Everything for your solves</h2>
+    <p class="sub">One small app. No account, no ads.</p>
+    <div class="grid">
+      <div class="feat"><i>⏱</i><b>Pro timer</b><span>Hold to start, inspection, Zen mode, +2 and DNF, personal best banner.</span></div>
+      <div class="feat"><i>🎲</i><b>WCA scrambles</b><span>3x3, 2x2, 4x4, Square-1, FTO and a Cross Trainer, with a tap-to-enlarge net.</span></div>
+      <div class="feat"><i>📊</i><b>Stats and history</b><span>Ao5, Ao12, Ao50, Ao100, charts and a full solve timeline.</span></div>
+      <div class="feat"><i>🧠</i><b>Cube solver</b><span>Beginner, CFOP, Roux or fewest moves, explained step by step in 3D.</span></div>
+      <div class="feat"><i>📷</i><b>Camera scan</b><span>Point your phone at the cube and it reads the colours for you.</span></div>
+      <div class="feat"><i>🎓</i><b>Algorithm trainer</b><span>F2L, OLL, PLL, CMLL and more. Mark what you have learned.</span></div>
+      <div class="feat"><i>🎨</i><b>Your style</b><span>25 themes, accent colours, fonts and your own timer background.</span></div>
+      <div class="feat"><i>📤</i><b>Share your solves</b><span>Send a card with your time and scramble. Friends can try the same scramble.</span></div>
+      <div class="feat"><i>🔒</i><b>Private</b><span>Your solves stay on your phone. Export a backup any time.</span></div>
+    </div>
+  </section>
+
+  <section id="install" class="rv">
+    <h2 class="h">Install in 3 steps</h2>
+    <p class="sub">Takes about a minute. Android 8.0 or newer.</p>
+    <div class="steps">
+      <div class="step"><b>Download the APK</b><span>Tap the big Download button on this page, on your Android phone. We detect your phone type and pick the right build.</span></div>
+      <div class="step"><b>Open the file</b><span>If Android asks, allow installs from your browser: Settings, Install unknown apps.</span></div>
+      <div class="step"><b>Start cubing</b><span>Open CubeLiteX. Hold the screen until the digits turn green, then let go.</span></div>
+    </div>
+  </section>
+
+  <section id="how" class="rv">
+    <h2 class="h">How to use it</h2>
+    <p class="sub">Tap a topic.</p>
+    <details open><summary>Time a solve</summary><p>Press and hold the screen until the digits turn green, then let go to start. Touch the screen to stop. Use +2, DNF or Delete right after.</p></details>
+    <details><summary>Scrambles and events</summary><p>The purple line at the top is your scramble. Tap the small cube picture to enlarge it, copy the text, or tap refresh for a new one. Change event (3x3, 2x2, 4x4, Square-1, FTO, Cross) from the title.</p></details>
+    <details><summary>History and progress</summary><p>The chart tab lists every solve with personal bests, Ao5 / Ao12 / Ao50 / Ao100 and your progress graph. Tap a solve to share it as a card.</p></details>
+    <details><summary>Solve a cube</summary><p>Tap the bulb for a hint or open the robot tab. Type your scramble or scan the cube with the camera, pick Beginner, CFOP, Roux or Fewest moves, then watch the 3D playback step by step.</p></details>
+    <details><summary>Learn algorithms</summary><p>Open Settings with the gear, then Practice algorithm sets. Learn F2L, OLL, PLL, CMLL and more, and mark each one as learned.</p></details>
+    <details><summary>Make it yours</summary><p>Settings has themes, accent colours, fonts, inspection time, Zen mode and your own timer background. Export a backup from Data.</p></details>
+  </section>
+
+  <section id="faq" class="rv">
+    <h2 class="h">Questions</h2>
+    <p class="sub">&nbsp;</p>
+    <details><summary>Is it free?</summary><p>Yes. CubeLiteX is free and the source code is open on GitHub.</p></details>
+    <details><summary>Why does Android warn me when installing?</summary><p>The app comes as an APK from GitHub, not from Google Play, so Android asks you to allow it once. You can compare the SHA-256 shown under the download button with the file you got.</p></details>
+    <details><summary>Does it work offline?</summary><p>Yes. The only thing that uses the internet is downloading the font you pick in Settings.</p></details>
+    <details><summary>Is there an iPhone version?</summary><p>Not right now. CubeLiteX is Android only.</p></details>
+    <details><summary>Which build do I need?</summary><p>The page detects your phone and marks the right one as Recommended. Almost every phone today is arm64-v8a. The others stay available (greyed out) if you need them. If you are not sure, the Universal build works everywhere.</p></details>
+    <details><summary>Do I have to allow the camera?</summary><p>Only if you want to scan your cube. The timer and everything else work without it.</p></details>
+    <details><summary>Where is my data?</summary><p>On your phone. Use Settings, Data to export a backup file.</p></details>
+  </section>
+
+  <section class="rv">
+    <div class="card cta">
+      <h2>Ready to go faster?</h2>
+      <p id="ctaMeta">Free for Android</p>
+      <a id="dl2" class="btn load" href="#">Download APK</a>
+    </div>
+  </section>
+
+  <section id="notesCard" class="rv" hidden>
+    <h2 class="h" id="notesTitle" style="font-size:28px">Release notes</h2>
+    <div class="card"><pre class="notes" id="notes"></pre></div>
+  </section>
+
+  <section id="assetsCard" class="rv" hidden>
+    <h2 class="h" style="font-size:28px">Other files in this release</h2>
+    <div class="card"><div class="assets" id="assets"></div></div>
+  </section>
+
+  <footer>Rubik's Cube is a trademark of Rubik's Brand Ltd. Independent project, not affiliated with the WCA.<br>
+  <a href="https://github.com/glmrkk09/CubeLiteX">Source code</a> · <a href="https://github.com/glmrkk09/CubeLiteX/releases">All releases</a></footer>
+</main>
+
+<script src="latest.js"></script>
+<script src="cube.js"></script>
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var btns = [$("dl"), $("dl2")];
+  function mb(n) { return (n / 1048576).toFixed(1) + " MB"; }
+  function ago(iso) {
+    var d = (Date.now() - new Date(iso).getTime()) / 86400000;
+    if (d < 1) return "today"; if (d < 2) return "yesterday"; if (d < 30) return Math.floor(d) + " days ago";
+    return new Date(iso).toLocaleDateString(undefined, { year: "numeric", month: "short", day: "numeric" });
+  }
+  function chip(t, m) { var s = document.createElement("span"); s.className = "chip" + (m ? " m" : ""); s.textContent = t; $("chips").appendChild(s); }
+  function setBtns(cls, text, href) { btns.forEach(function (b) { b.className = "btn " + cls; b.textContent = text; if (href) b.href = href; }); }
+
+  if (!Latest.isAndroid) {
+    $("pc").hidden = false;
+    $("copy").onclick = function () {
+      var b = this; try { navigator.clipboard.writeText(location.href.split("#")[0]).then(function () { b.textContent = "copied!"; }); } catch (e) { b.textContent = location.href; }
+    };
+  }
+
+  function renderVars(vs, rec, android) {
+    var box = $("vars"); box.textContent = ""; box.hidden = false;
+    var h = document.createElement("div"); h.className = "vh";
+    h.textContent = rec && android ? "All builds for this release" : "Choose your build";
+    box.appendChild(h);
+    vs.forEach(function (v) {
+      var info = Latest.INFO[v.abi], isRec = rec && v === rec;
+      var a = document.createElement("a"); a.href = v.url; a.className = "var" + (isRec ? " rec" : rec && android ? " dim" : "");
+      var l = document.createElement("span"); l.className = "vl";
+      var t = document.createElement("b"); t.textContent = info.title; l.appendChild(t);
+      if (isRec) { var r = document.createElement("em"); r.textContent = "Recommended"; l.appendChild(r); }
+      var d = document.createElement("small"); d.textContent = info.desc; l.appendChild(d);
+      var z = document.createElement("span"); z.className = "vs"; z.textContent = mb(v.size) + "  ⬇";
+      a.appendChild(l); a.appendChild(z); box.appendChild(a);
+    });
+  }
+
+  Promise.all([Latest.get(), Latest.detect()]).then(function (res) {
+    var rel = res[0], dev = res[1];
+    if (!rel) { setBtns("", "Open releases page", Latest.releases); $("meta").textContent = "Could not load the latest version here."; return; }
+    if (rel.tag) chip(rel.tag);
+    if (rel.date) chip("Released " + ago(rel.date), true);
+    var vs = rel.variants;
+    if (!vs.length) { setBtns("", "Open releases page", Latest.releases); $("meta").textContent = "No APK in the latest release yet."; return; }
+
+    var p = Latest.pick(vs, dev.android ? dev.abi : null), best = p.v;
+    var info = Latest.INFO[best.abi];
+    if (dev.android) {
+      var det = $("det"); det.hidden = false; det.textContent = "";
+      var dot = document.createElement("i"); det.appendChild(dot);
+      var tx = document.createElement("span");
+      if (dev.abi) {
+        tx.textContent = "Detected: " + dev.abi + (p.exact ? " · Recommended for your phone" : " · Best available build: " + info.title);
+      } else { tx.textContent = "Could not detect your phone · the Universal build works on all"; }
+      det.appendChild(tx);
+    }
+    setBtns("", "⬇  Download" + (dev.android && dev.abi ? " · " + info.title : " APK"), best.url);
+    $("meta").textContent = best.name + " · " + mb(best.size) + " · " + best.downloads.toLocaleString() + " downloads";
+    $("ctaMeta").textContent = (rel.tag ? rel.tag + " · " : "") + info.title + " · " + mb(best.size) + " · free for Android";
+    if (best.digest) $("sha").textContent = best.digest.replace(/^sha256:/, "SHA-256: ");
+    if (vs.length > 1) renderVars(vs, dev.android ? best : null, dev.android);
+
+    if (rel.body.trim()) {
+      $("notesCard").hidden = false; $("notesTitle").textContent = "What's new in " + (rel.tag || "this release"); $("notes").textContent = rel.body.trim();
+    }
+    var others = rel.assets.filter(function (a) { return !/\.apk$/i.test(a.name); });
+    if (others.length) {
+      $("assetsCard").hidden = false;
+      others.forEach(function (a) {
+        var el = document.createElement("a"); el.href = a.browser_download_url;
+        var n = document.createElement("span"); n.textContent = a.name;
+        var z = document.createElement("small"); z.textContent = mb(a.size);
+        el.appendChild(n); el.appendChild(z); $("assets").appendChild(el);
+      });
+    }
+  });
+
+
+  // reveal on scroll
+  var els = document.querySelectorAll(".rv");
+  if ("IntersectionObserver" in window) {
+    var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }); }, { threshold: .12 });
+    els.forEach(function (e) { io.observe(e); });
+  } else els.forEach(function (e) { e.classList.add("in"); });
+})();
+</script>
+</body>
+</html>

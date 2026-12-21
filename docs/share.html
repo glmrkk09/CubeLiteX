@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CubeLiteX · Shared solve</title>
+<meta name="theme-color" content="#252934">
+<link rel="icon" href="icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Patrick+Hand&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<div class="bar"><header class="top"><img src="icon.png" alt=""><b>CubeLiteX</b><nav><a href="./">Get the app</a></nav></header></div>
+
+<main class="wrap narrow" style="padding-bottom:150px">
+  <section class="card res" id="result" aria-live="polite"><div class="status" style="color:var(--mut);border-color:var(--line)">Checking…</div></section>
+
+  <section class="card try" id="try" hidden>
+    <h2>Try this scramble</h2>
+    <div class="net" id="net"></div>
+    <p class="trynote">Open it in CubeLiteX and the timer loads this exact scramble.</p>
+    <button class="btn" id="open" type="button">▶ Try in the app</button>
+  </section>
+
+  <div class="modal" id="modal" hidden role="dialog" aria-modal="true" aria-labelledby="mt">
+    <div class="mbox">
+      <img src="icon.png" alt="">
+      <h3 id="mt">Get CubeLiteX</h3>
+      <p id="mp"></p>
+      <a class="btn" id="mdl" href="./">⬇ Download</a>
+      <button class="btn ghost" id="mclose" type="button">Close</button>
+      <small id="mhelp"></small>
+    </div>
+  </div>
+
+  <section class="card" style="margin-top:18px">
+    <h2 style="margin:0 0 8px;font-size:22px;font-weight:400;color:var(--ac)">About this check</h2>
+    <p style="margin:0;color:var(--mut);font-size:17px">Every share link carries the solve and a digital signature. This page checks it in your browser and uploads nothing. If the time, scramble or date was edited, the check fails.</p>
+    <p class="note" style="margin-top:10px">A valid signature proves the link was not edited and was made by the app with that Solver ID. "Timer-recorded" means the solve came from the timer, not typed in by hand.</p>
+  </section>
+</main>
+
+<aside class="getapp" id="getapp" aria-label="Get CubeLiteX">
+  <img src="icon.png" alt="">
+  <div><b>Get CubeLiteX</b><small id="gsub">Don't have the app? Free for Android</small></div>
+  <a class="btn" id="gbtn" href="./">Get the app</a>
+  <button class="x" id="gx" type="button" aria-label="Close">×</button>
+</aside>
+
+<script src="verify.js"></script>
+<script src="cube.js"></script>
+<script src="latest.js"></script>
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var box = $("result"), target = null;
+
+  function row(k, v) { var d = document.createElement("div"), a = document.createElement("span"), b = document.createElement("b"); b.style.fontWeight = 400; a.textContent = k; b.textContent = v; d.appendChild(a); d.appendChild(b); return d; }
+  function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+
+  function show(r) {
+    box.textContent = "";
+    box.appendChild(el("div", "status " + (r.ok ? "ok" : "bad"), r.ok ? "✓ Verified" : "✗ Not verified"));
+    if (r.solve) {
+      var s = r.solve;
+      box.appendChild(el("div", "ev", s.eventName + "  ·  " + s.date.toLocaleDateString(undefined, { year: "numeric", month: "short", day: "numeric" }) + "  ·  " + s.date.toLocaleTimeString(undefined, { hour: "numeric", minute: "2-digit" })));
+      var t = el("div", "time", CLX.fmt(s.effMs, 3));
+      if (s.penalty === 2) t.appendChild(el("small", "", " +2"));
+      box.appendChild(t);
+      box.appendChild(el("div", "scr", s.scramble || "No scramble"));
+      var rows = el("div", "rows");
+      rows.appendChild(row("Source", s.timerRecorded ? "Timer-recorded" : "Not timer-recorded"));
+      if (s.penalty === 2) rows.appendChild(row("Raw time", CLX.fmt(s.timeMs, 3)));
+      if (s.penalty === -1) rows.appendChild(row("Result", "DNF"));
+      rows.appendChild(row("Solver ID", r.solverId));
+      box.appendChild(rows);
+    }
+    if (!r.ok) box.appendChild(el("div", "note", r.reason));
+    else setupTry(r.solve);
+  }
+
+  /* ---------- try this scramble: hand it to the app ---------- */
+  var dlUrl = null, dlAbi = null;
+  function appLink(s) { return "cubelitex://scramble?event=" + encodeURIComponent(s.event) + "&s=" + encodeURIComponent(s.scramble); }
+
+  function askDownload(android) {
+    var m = $("modal"), dl = $("mdl");
+    if (android) {
+      $("mt").textContent = "CubeLiteX isn't installed";
+      $("mp").textContent = "Install the app, then come back to this page and tap “Try in the app” again. The scramble will be waiting.";
+      dl.textContent = "⬇ Download CubeLiteX"; dl.href = dlUrl || "./";
+      $("mhelp").textContent = dlAbi ? "Right build for your phone: " + dlAbi : "";
+    } else {
+      $("mt").textContent = "CubeLiteX is for Android";
+      $("mp").textContent = "Open this link on your Android phone to load the scramble in the app.";
+      dl.textContent = "Learn more"; dl.href = "./"; $("mhelp").textContent = "";
+    }
+    m.hidden = false; dl.focus();
+  }
+  $("mclose").onclick = function () { $("modal").hidden = true; };
+  $("modal").addEventListener("click", function (e) { if (e.target === this) this.hidden = true; });
+  window.addEventListener("keydown", function (e) { if (e.key === "Escape") $("modal").hidden = true; });
+
+  function setupTry(s) {
+    target = s.effMs;
+    $("try").hidden = false;
+    var cube = CubeNet.scrambled(s.event, s.scramble);
+    if (cube) CubeNet.render($("net"), cube); else $("net").hidden = true;
+    $("open").onclick = function () {
+      if (!Latest.isAndroid) { askDownload(false); return; }
+      var left = false;
+      function gone() { left = true; }
+      document.addEventListener("visibilitychange", gone, { once: true });
+      window.addEventListener("pagehide", gone, { once: true });
+      window.addEventListener("blur", gone, { once: true });
+      window.location.href = appLink(s);
+      // the app took over => the page was hidden. Still here after a moment => not installed.
+      setTimeout(function () {
+        document.removeEventListener("visibilitychange", gone);
+        if (!left && !document.hidden) askDownload(true);
+      }, 1800);
+    };
+  }
+
+  /* ---------- "get the app" banner ---------- */
+  var ban = $("getapp");
+  if (!Latest.isAndroid) { $("gsub").textContent = "Free timer and solver. Android only."; $("gbtn").textContent = "Learn more"; }
+  Promise.all([Latest.get(), Latest.detect()]).then(function (res) {
+    var rel = res[0], dev = res[1];
+    if (!dev.android || !rel || !rel.variants.length) return;
+    var p = Latest.pick(rel.variants, dev.abi);
+    $("gbtn").href = p.v.url; $("gbtn").textContent = "⬇ Download";
+    dlUrl = p.v.url; dlAbi = dev.abi;
+    if (dev.abi) $("gsub").textContent = "Right build for your phone: " + dev.abi;
+  });
+  $("gx").onclick = function () { ban.classList.remove("show"); };
+  setTimeout(function () { ban.classList.add("show"); }, 1400);
+
+  /* ---------- go ---------- */
+  function run() { CLX.verify(location.hash).then(show); }
+  if (location.hash.length > 1) run(); else location.replace("./");
+  window.addEventListener("hashchange", function () { if (location.hash.length > 1) run(); });
+})();
+</script>
+</body>
+</html>
