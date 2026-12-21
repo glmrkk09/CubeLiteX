@@ -56,9 +56,19 @@
     return null;
   }
 
+  function testAbi() {
+    try {
+      var m = /[?&]abi=([\w-]+)/.exec((root.location || {}).search || "");
+      return m && INFO[m[1]] ? m[1] : null;
+    } catch (e) { return null; }
+  }
+
   /** Resolves {android, abi|null}. */
   function detect() {
     var nav = root.navigator || {}, ua = nav.userAgent || "";
+    // testing: add ?abi=armeabi-v7a (or arm64-v8a, x86_64, x86, universal) to the page address to fake the phone type
+    var forced = testAbi();
+    if (forced) return Promise.resolve({ android: true, abi: forced === "universal" ? null : forced });
     if (!/Android/i.test(ua)) return Promise.resolve({ android: false, abi: null });
     var fallback = { android: true, abi: fromStrings(ua + " " + (nav.platform || "")) };
     var uad = nav.userAgentData;
@@ -85,6 +95,6 @@
 
   root.Latest = { REPO: REPO, INFO: INFO, get: getLatest, detect: detect, pick: pick, variants: variants, abiOf: abiOf,
     releases: "https://github.com/" + REPO + "/releases/latest",
-    isAndroid: /Android/i.test((root.navigator || {}).userAgent || "") };
+    isAndroid: !!testAbi() || /Android/i.test((root.navigator || {}).userAgent || "") };
   if (typeof module !== "undefined" && module.exports) module.exports = root.Latest;
 })(typeof window !== "undefined" ? window : globalThis);
