@@ -74,6 +74,12 @@
       if (s.penalty === 2) rows.appendChild(row("Raw time", CLX.fmt(s.timeMs, 3)));
       if (s.penalty === -1) rows.appendChild(row("Result", "DNF"));
       rows.appendChild(row("Solver ID", r.solverId));
+      if (r.cube) rows.appendChild(row("Cube (not signed)", r.cube));
+      if (r.splits && r.splits.length) {
+        var prev = 0, parts = r.splits.map(function (ms) { var d = ms - prev; prev = ms; return CLX.fmt(d, 2); });
+        var last = s.timeMs - prev; if (last > 0) parts.push(CLX.fmt(last, 2));
+        rows.appendChild(row("Splits (not signed)", parts.join(" · ")));
+      }
       box.appendChild(rows);
     }
     if (!r.ok) box.appendChild(el("div", "note", r.reason));
