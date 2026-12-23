@@ -56,7 +56,10 @@
     var o = {};
     t.split("&").forEach(function (kv) { var j = kv.indexOf("="); if (j > 0) o[kv.slice(0, j)] = kv.slice(j + 1); });
     if (!o.v1 || !o.k || !o.s) return null;
-    return { payload: o.v1, k: o.k, s: o.s };
+    var cube = "", sp = [];
+    try { cube = o.c ? decodeURIComponent(o.c).slice(0, 60) : ""; } catch (e) { cube = ""; }
+    if (o.sp) sp = o.sp.split(",").map(Number).filter(function (n) { return isFinite(n) && n > 0; }).slice(0, 4);
+    return { payload: o.v1, k: o.k, s: o.s, cube: cube, splits: sp };
   }
 
   function parsePayload(payload) {
@@ -103,8 +106,8 @@
       good = await subtle.verify({ name: "ECDSA", hash: "SHA-256" }, pub, sig, new TextEncoder().encode("CLX1|" + link.payload));
     } catch (e) { return { ok: false, reason: "The link is damaged or incomplete." }; }
     var id = await solverId(key);
-    if (!good) return { ok: false, reason: "The signature does not match. This link was changed after it was created.", solve: solve, solverId: id };
-    return { ok: true, solve: solve, solverId: id };
+    if (!good) return { ok: false, reason: "The signature does not match. This link was changed after it was created.", solve: solve, solverId: id, cube: link.cube, splits: link.splits };
+    return { ok: true, solve: solve, solverId: id, cube: link.cube, splits: link.splits };
   }
 
   var api = { verify: verify, parseLink: parseLink, parsePayload: parsePayload, fmt: fmt, EVENTS: EVENTS };
